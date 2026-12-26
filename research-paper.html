@@ -1,124 +1,493 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="An industrial design-basis analysis of separation-duty allocation in membrane-MDEA hybrid sweetening of high-CO2 natural gas.">
 <title>Separation-Duty Allocation in Membrane-MDEA Hybrid Sweetening of High-CO₂ Natural Gas</title>
+
 <style>
-:root{color-scheme:dark;--bg:#111;--panel:#181818;--text:#e8e6e1;--muted:#aaa69f;--line:#383838;--link:#c9d9ef}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.78}
-main{width:min(920px,calc(100% - 40px));margin:0 auto;padding:56px 0 80px}.paper-header{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line)}
-h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.2;font-weight:normal;margin:.3em 0 .7em}h2{font-size:1.7rem;font-weight:normal;line-height:1.3;margin:2.2em 0 .6em;padding-bottom:.25em;border-bottom:1px solid var(--line)}h3{font-size:1.16rem;line-height:1.4;margin:1.6em 0 .35em}p{margin:.75em 0}.eyebrow,.subtitle,.paper-meta{font-family:Arial,sans-serif;color:var(--muted);font-size:.86rem;letter-spacing:.04em}.paper-meta{letter-spacing:0}.table-wrap{overflow-x:auto;margin:1.5em 0 1.9em}table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:.88rem;line-height:1.5}th,td{border:1px solid #777;padding:10px 12px;text-align:left;vertical-align:top}th{background:#333;font-weight:600}tr:nth-child(even) td{background:#191919}.original-figure{margin:1.8em auto;text-align:center}.original-figure img{display:block;max-width:100%;height:auto;margin:0 auto}.equation-line,.equation{font-family:Georgia,serif;text-align:center;margin:1.2em auto;font-style:italic;overflow-wrap:anywhere}.paper-actions{display:flex;gap:18px;flex-wrap:wrap;margin:28px 0}.paper-actions a,a{color:var(--link);text-decoration:underline;text-underline-offset:3px}.paper-actions a{border:1px solid var(--line);padding:8px 12px}.back{margin-top:54px;padding-top:20px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}.note{font-family:Arial,sans-serif;color:var(--muted);font-size:.82rem}
-@media(max-width:600px){body{font-size:16px}main{width:calc(100% - 28px);padding-top:32px}th,td{padding:8px;font-size:.82rem}}
-@media print{body{background:white;color:black}a{color:black}.paper-actions,.back{display:none}main{width:100%;padding:0}th{background:#eee;color:black}}
-</style></head><body><main>
-<div class="paper-actions"><a href="index.html">← Back to homepage</a></div>
-<header class="paper-header"><p class="eyebrow">UNDERGRADUATE RESEARCH · WORKING PAPER</p>
+:root {
+  color-scheme: dark;
+  --bg: #111;
+  --panel: #181818;
+  --text: #e8e6e1;
+  --muted: #aaa69f;
+  --line: #383838;
+  --link: #c9d9ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.78;
+}
+
+main {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 56px 0 80px;
+}
+
+.paper-header {
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.2;
+  font-weight: normal;
+  margin: .3em 0 .7em;
+}
+
+h2 {
+  font-size: 1.7rem;
+  font-weight: normal;
+  line-height: 1.3;
+  margin: 2.2em 0 .6em;
+  padding-bottom: .25em;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.16rem;
+  line-height: 1.4;
+  margin: 1.6em 0 .35em;
+}
+
+h1, h2, h3 {
+  text-align: center;
+}
+
+p {
+  margin: .75em 0;
+}
+
+.eyebrow,
+.subtitle,
+.paper-meta {
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: .86rem;
+  letter-spacing: .04em;
+}
+
+.paper-meta {
+  letter-spacing: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5em 0 1.9em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+th, td {
+  border: 1px solid #777;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #333;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: #191919;
+}
+
+.original-figure {
+  margin: 1.8em auto;
+  text-align: center;
+}
+
+.original-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.equation-line,
+.equation {
+  font-family: Georgia, serif;
+  text-align: center;
+  margin: 1.2em auto;
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.paper-actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+}
+
+.paper-actions a,
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.paper-actions a {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+}
+
+.back {
+  margin-top: 54px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+.note {
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  main {
+    width: calc(100% - 28px);
+    padding-top: 32px;
+  }
+
+  th, td {
+    padding: 8px;
+    font-size: .82rem;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  a {
+    color: black;
+  }
+
+  .paper-actions,
+  .back {
+    display: none;
+  }
+
+  main {
+    width: 100%;
+    padding: 0;
+  }
+
+  th {
+    background: #eee;
+    color: black;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<div class="paper-actions">
+  <a href="index.html">← Back to homepage</a>
+</div>
+
+<header class="paper-header">
+
+<p class="eyebrow">UNDERGRADUATE RESEARCH · WORKING PAPER</p>
+
 <p><strong>Separation-Duty Allocation in Membrane-MDEA Hybrid Sweetening of High-</strong><strong>CO</strong><sub><strong>2</strong></sub><strong> Natural Gas: An Industrial Design-Basis Analysis</strong></p>
+
 <p>Ghulam Fareed Mahar<sup>1</sup>, Saifullah Mallah<sup>1</sup>, Naimatullah Khaskeli<sup>1</sup>, and Prof. Dr. Suhail Ahmed Soomro<sup>1</sup></p>
-<p><em>1Department of Chemical Engineering, Quaid-e-Awam University of Engineering, Science and Technology (QUEST), Nawabshah, Pakistan</em></p>
-<p><em><strong>Abstract</strong></em></p>
+
+<p><em><sup>1</sup>Department of Chemical Engineering, Quaid-e-Awam University of Engineering, Science and Technology (QUEST), Nawabshah, Pakistan</em></p>
+
+<h1>Abstract</h1>
 </header>
+
 <p>High-CO<sub>2</sub> natural gas requires acid-gas removal before transportation or downstream use. Amine absorption achieves deep removal but requires solvent regeneration; membrane separation provides bulk CO<sub>2</sub> removal at high pressure but may reject hydrocarbons. Hybrid configurations distribute separation duty between the two. This study evaluates that duty allocation using project-specific industrial design-basis documentation from Pakistani natural-gas processing: a DEA-based amine system at ENI Bhit, and a 50 MMscfd Goru-B membrane system with downstream MDEA, evaluated from documented heat and material balances. Component balances calculated stage cut, CO<sub>2</sub> removal, methane recovery, and hydrocarbon recovery for three membrane cases, and CO<sub>2</sub> removal for the selected MDEA case. The membrane cases produced stage cuts of 37.8–43.4% and transferred 79–81% of feed CO<sub>2</sub> to the permeate, with methane recovery of 88.2–91.6%. The MDEA stage reduced CO<sub>2</sub> from 15.0098 to 1.2873 mol% (92.63% removal). A screening-level hybrid reconstruction assigned approximately 83% of CO<sub>2</sub>-removal duty to the membrane and 17% to MDEA, yielding an estimated final CO<sub>2</sub> concentration of 1.13 mol%. The study does not establish total energy savings or economic superiority, as comparable membrane energy and economic data were unavailable. The contribution is an auditable reconstruction of separation performance, with documented, calculated, and reconstructed quantities distinguished.</p>
+
 <p><strong>Keywords: </strong>natural gas sweetening; CO<sub>2</sub> removal; membrane separation; MDEA; hybrid separation; hydrocarbon recovery; industrial design basis</p>
+
 <h1>Introduction</h1>
+
 <p>Natural gas frequently contains carbon dioxide (CO<sub>2</sub>), hydrogen sulfide (H<sub>2</sub>S), water, and heavier hydrocarbons that must be controlled before transportation or downstream utilization. Acid gases are particularly important because they affect gas quality and can contribute to corrosion and other operational problems. Natural-gas sweetening is consequently an important separation operation in gas processing [1,2].</p>
+
 <p>Aqueous amine absorption is a mature industrial technology for acid-gas removal. Its principal advantage is the ability to achieve deep CO<sub>2</sub> and H<sub>2</sub>S removal through absorption followed by solvent regeneration. The process, however, requires continuous solvent circulation and thermal regeneration. Membrane separation provides a different mechanism: more-permeable components such as CO<sub>2</sub> preferentially permeate a membrane, while methane and other less-permeable components are concentrated in the residue [3].</p>
+
 <p>The practical consequence is a separation trade-off. Increasing membrane duty can increase acid-gas transfer to the permeate but can also increase methane and hydrocarbon losses. Previous studies have therefore examined hybrid membrane-amine configurations in which membranes perform bulk removal and chemical absorption provides downstream polishing [4–6].</p>
+
 <p>Published hybrid studies have largely used process simulation, membrane models, experiments, or techno-economic optimization [4–6]. Project-specific industrial heat and material balances provide a different evidence base: they contain documented stream flows, compositions, pressures, temperatures, equipment duties, and product specifications. These data can be used to reconstruct design-basis separation performance without replacing the industrial basis with assumed feed conditions.</p>
+
 <p>The present study uses this approach for natural-gas sweetening systems in Pakistan. A conventional DEA-based system at ENI Bhit is considered as an industrial reference. The principal quantitative analysis focuses on a Goru-B single-stage membrane system with a nominal capacity of 50 MMscfd and three documented membrane cases, followed by a separate MDEA design case and a screening-level membrane-MDEA reconstruction.</p>
+
 <p>The research question is: how does separation-duty allocation between membrane separation and MDEA absorption affect CO<sub>2</sub> removal, hydrocarbon recovery, solvent requirements, and energy-duty indicators in high-CO<sub>2</sub> natural-gas sweetening? The objectives are to quantify membrane performance, determine MDEA removal and solvent-duty characteristics, reconstruct the distribution of CO<sub>2</sub>-removal duty between the two stages, and define the limits of the available industrial evidence.</p>
+
 <p>The contribution is not the invention of a new membrane-amine process. Instead, the study quantitatively reconstructs separation performance and duty allocation directly from project-specific engineering documentation, while explicitly distinguishing documented values (D), independently calculated values (C), and reconstructed values (R).</p>
+
 <h1>Materials and Methods</h1>
+
 <p><em><strong>Study framework</strong></em></p>
+
 <p>The study follows an industrial design-basis reconstruction methodology. No Aspen HYSYS process simulation and no laboratory experiment were used. Directly documented engineering values are classified as D, quantities derived mathematically from those values as C, and quantities produced by combining separate design cases as R.</p>
+
 <p><em><strong>Industrial cases</strong></em></p>
+
 <p>The Goru-B membrane documentation specifies a gas flow of 50 MMscfd, an inlet pressure of 1150 psig, and an inlet temperature of 110°F. The process-design composition lists 39.86 mol% CO<sub>2</sub>, while the document also describes a normalized 45 mol% CO<sub>2</sub> guarantee basis used to provide a 20% margin on the specified CO<sub>2</sub> cut [7]. The product specifications define a base case with residue CO<sub>2</sub> ≤15 mol% and hydrocarbon recovery ≥90%, Case 1 with residue CO<sub>2</sub> ≤14 mol% and hydrocarbon recovery ≥88.5%, and Case 2 with residue CO<sub>2</sub> ≤13.5 mol% and hydrocarbon recovery ≥88.5% [7].</p>
+
 <p>The Goru-B operating manual describes the overall configuration as a hybrid system: CO<sub>2</sub> is first removed by a single-stage membrane and the gas is subsequently treated by an amine sweetening unit [8]. The membrane feed is conditioned before entering the membrane elements, and the non-permeate remains at high pressure for downstream treatment [8].</p>
+
 <p>The selected MDEA design uses 50 wt% MDEA. Its design documentation specifies a maximum operating gas flow of 68 MMscfd, an operating pressure of 1150 psig, a lean MDEA flow of approximately 850 USGPM at maximum design flow, a lean MDEA density of 1023.1 kg/m³, and treated-gas specifications of &lt;4 ppmv H<sub>2</sub>S and &lt;3 mol% CO<sub>2</sub> [9].</p>
+
 <h3><strong>Table I. Industrial design-basis cases</strong></h3>
-<div class="table-wrap"><table><tr><th>Case</th><th>Technology</th><th>Basis</th><th>Principal parameters</th></tr><tr><td>ENI Bhit</td><td>DEA</td><td>Reference</td><td>180 MMscfd; 21.22 MMBtu/h reboiler; 529 USGPM DEA; 200 ppmv CO2 product</td></tr><tr><td>Goru-B membrane</td><td>Membrane</td><td>Primary case</td><td>50 MMscfd; 1150 psig; 110°F; 45 mol% normalized guarantee basis</td></tr><tr><td>Goru-B MDEA</td><td>MDEA</td><td>Polishing case</td><td>50 wt% MDEA; 50 MMscfd selected case; WG2 15.0098 mol% CO2; SG1 1.2873 mol%</td></tr></table></div>
+
+<div class="table-wrap">
+<table>
+<tr><th>Case</th><th>Technology</th><th>Basis</th><th>Principal parameters</th></tr>
+<tr><td>ENI Bhit</td><td>DEA</td><td>Reference</td><td>180 MMscfd; 21.22 MMBtu/h reboiler; 529 USGPM DEA; 200 ppmv CO2 product</td></tr>
+<tr><td>Goru-B membrane</td><td>Membrane</td><td>Primary case</td><td>50 MMscfd; 1150 psig; 110°F; 45 mol% normalized guarantee basis</td></tr>
+<tr><td>Goru-B MDEA</td><td>MDEA</td><td>Polishing case</td><td>50 wt% MDEA; 50 MMscfd selected case; WG2 15.0098 mol% CO2; SG1 1.2873 mol%</td></tr>
+</table>
+</div>
+
 <p><em><strong>Membrane calculations</strong></em></p>
-<p class="equation-line">For each component i, component flow was calculated from n_i = F y_i. The membrane stage cut was calculated as:</p>
-<p class="equation-line"><em>θ = F_P / F_F</em></p>
+
+<p class="equation-line">For each component i, component flow was calculated from n<sub>i</sub> = F y<sub>i</sub>. The membrane stage cut was calculated as:</p>
+
+<p class="equation-line"><em>θ = F<sub>P</sub> / F<sub>F</sub></em></p>
+
 <p>The fraction of feed CO<sub>2</sub> transferred to the permeate was calculated as:</p>
-<p class="equation-line"><em>R_</em><em>CO</em><sub><em>2</em></sub><em>,P = (F_P y_</em><em>CO</em><sub><em>2</em></sub><em>,P) / (F_F y_</em><em>CO</em><sub><em>2</em></sub><em>,F)</em></p>
+
+<p class="equation-line"><em>R<sub>CO₂,P</sub> = (F<sub>P</sub> y<sub>CO₂,P</sub>) / (F<sub>F</sub> y<sub>CO₂,F</sub>)</em></p>
+
 <p>Methane recovery was calculated as:</p>
-<p class="equation-line"><em>R_</em><em>CH</em><sub><em>4</em></sub><em> = (F_R y_</em><em>CH</em><sub><em>4</em></sub><em>,R) / (F_F y_</em><em>CH</em><sub><em>4</em></sub><em>,F)</em></p>
+
+<p class="equation-line"><em>R<sub>CH₄</sub> = (F<sub>R</sub> y<sub>CH₄,R</sub>) / (F<sub>F</sub> y<sub>CH₄,F</sub>)</em></p>
+
 <p>Hydrocarbon recovery was calculated from the total hydrocarbon fraction represented by the HMB component list.</p>
+
 <p><em><strong>Closure</strong></em></p>
-<p>Overall molar closure was assessed from (F_P + F_R)/F_F. The base-case HMB gives 21.2 MMscfd permeate and 28.9 MMscfd residue against a 50.0 MMscfd feed. An independent instrumentation record reports approximately 28.85 MMscfd non-permeate, providing a consistency check on the documented residue flow [7,10].</p>
+
+<p>Overall molar closure was assessed from (F<sub>P</sub> + F<sub>R</sub>)/F<sub>F</sub>. The base-case HMB gives 21.2 MMscfd permeate and 28.9 MMscfd residue against a 50.0 MMscfd feed. An independent instrumentation record reports approximately 28.85 MMscfd non-permeate, providing a consistency check on the documented residue flow [7,10].</p>
+
 <p><em><strong>MDEA calculations</strong></em></p>
+
 <p>For the selected 50 MMscfd case, WG2 contains 15.0098 mol% CO<sub>2</sub> and SG1 contains 1.2873 mol% CO<sub>2</sub> at 42.95 MMscfd. Thus:</p>
-<p class="equation-line"><em>F_</em><em>CO</em><sub><em>2</em></sub><em>,in = 50(0.150098) = 7.5049 MMscfd</em></p>
-<p class="equation-line"><em>F_</em><em>CO</em><sub><em>2</em></sub><em>,out = 42.95(0.012873) = 0.5529 MMscfd</em></p>
+
+<p class="equation-line"><em>F<sub>CO₂,in</sub> = 50(0.150098) = 7.5049 MMscfd</em></p>
+
+<p class="equation-line"><em>F<sub>CO₂,out</sub> = 42.95(0.012873) = 0.5529 MMscfd</em></p>
+
 <p>The resulting calculated MDEA-stage removal is 92.63%.</p>
+
 <p><em><strong>Solvent and energy indicators</strong></em></p>
+
 <p>Solution circulation was calculated from Qρ, using 847.5 USGPM, 1023.1 kg/m³, and 50 wt% MDEA. The resulting solution circulation is approximately 196,900 kg/h and the MDEA component flow approximately 98,500 kg/h. The documented Goru-B MDEA reboiler duty is 52.85 MMBtu/h for the selected case. The ENI Bhit DEA reboiler duty is 21.22 MMBtu/h at 180 MMscfd. These values are reported as design-basis thermal intensities, not as a controlled DEA-versus-MDEA energy comparison.</p>
+
 <p><em><strong>Hybrid reconstruction</strong></em></p>
+
 <p>The corrected M-0 residue contains 13.46 mol% CO<sub>2</sub> at 28.9 MMscfd. The corresponding CO<sub>2</sub> load is 3.8899 MMscfd. Applying the documented 92.63% MDEA removal fraction gives 3.6033 MMscfd additional CO<sub>2</sub> removal and leaves 0.2867 MMscfd CO<sub>2</sub>. Retaining the non-CO<sub>2</sub> residue components as a screening basis gives approximately 25.3 MMscfd final gas and approximately 1.13 mol% CO<sub>2</sub>. This is classified as R because the membrane and MDEA HMBs are separate design cases.</p>
-<p></span><figure class="original-figure"><img src="research-paper-assets/figure-1.png" alt="Original figure from the manuscript"></figure><span></p>
-<p><em>Fig. 1. Schematic representation of the separation-duty allocation considered in the reconstructed membrane-MDEA configuration. The membrane performs bulk </em><em>CO</em><sub><em>2</em></sub><em> removal and the MDEA stage provides downstream polishing.</em></p>
+
+<figure class="original-figure">
+  <img src="research-paper-assets/figure-1.png" alt="Original figure from the manuscript">
+</figure>
+
+<p><em>Fig. 1. Schematic representation of the separation-duty allocation considered in the reconstructed membrane-MDEA configuration. The membrane performs bulk CO<sub>2</sub> removal and the MDEA stage provides downstream polishing.</em></p>
+
 <h1>Results</h1>
+
 <p><em><strong>Membrane performance</strong></em></p>
+
 <p>The documented stream flows for the three membrane cases are 50.0 MMscfd feed, and 21.2/18.9/21.7 MMscfd permeate with 28.9/31.1/28.3 MMscfd residue for M-0/M-1/M-2, respectively. The calculated stage cuts are therefore 42.4%, 37.8%, and 43.4%. The corresponding CO<sub>2</sub> fractions transferred to the permeate are approximately 79.8%, 79.3%, and 81.3%.</p>
-<div class="table-wrap"><table><tr><th>Parameter</th><th>M-0</th><th>M-1</th><th>M-2</th><th></th></tr><tr><td>Feed (MMscfd)</td><td>50.0</td><td>50.0</td><td>50.0</td><td></td></tr><tr><td>Permeate (MMscfd)</td><td>21.2</td><td>18.9</td><td>21.7</td><td></td></tr><tr><td>Residue (MMscfd)</td><td>28.9</td><td>31.1</td><td>28.3</td><td></td></tr><tr><td>Stage cut (%)</td><td>42.4</td><td>37.8</td><td>43.4</td><td></td></tr><tr><td>CO2 to permeate (% feed CO2)</td><td>79.8</td><td>79.3</td><td>81.3</td><td></td></tr><tr><td>CH4 recovery (%)</td><td>91.6</td><td>90.4</td><td>88.2</td><td></td></tr><tr><td>HC recovery (%)</td><td>91.1</td><td>90.4</td><td>88.3</td><td></td></tr></table></div>
+
+<div class="table-wrap">
+<table>
+<tr><th>Parameter</th><th>M-0</th><th>M-1</th><th>M-2</th><th></th></tr>
+<tr><td>Feed (MMscfd)</td><td>50.0</td><td>50.0</td><td>50.0</td><td></td></tr>
+<tr><td>Permeate (MMscfd)</td><td>21.2</td><td>18.9</td><td>21.7</td><td></td></tr>
+<tr><td>Residue (MMscfd)</td><td>28.9</td><td>31.1</td><td>28.3</td><td></td></tr>
+<tr><td>Stage cut (%)</td><td>42.4</td><td>37.8</td><td>43.4</td><td></td></tr>
+<tr><td>CO2 to permeate (% feed CO2)</td><td>79.8</td><td>79.3</td><td>81.3</td><td></td></tr>
+<tr><td>CH4 recovery (%)</td><td>91.6</td><td>90.4</td><td>88.2</td><td></td></tr>
+<tr><td>HC recovery (%)</td><td>91.1</td><td>90.4</td><td>88.3</td><td></td></tr>
+</table>
+</div>
+
 <p><em>Table II. Calculated membrane performance indicators. M-0 is the base case; M-1 and M-2 are documented sensitivity cases.</em></p>
+
 <p>The results show a clear trade-off between CO<sub>2</sub> transfer and hydrocarbon retention. M-2 has the highest calculated CO<sub>2</sub> transfer to the permeate, 81.3%, but also the lowest methane recovery, 88.2%, and hydrocarbon recovery, approximately 88.3%. M-0 provides slightly lower CO<sub>2</sub> transfer, 79.8%, while retaining approximately 91.1% of the hydrocarbon fraction.</p>
-<p></span><figure class="original-figure"><img src="research-paper-assets/figure-2.png" alt="Original figure from the manuscript"></figure><span></p>
-<p><em>Fig. 2. Calculated membrane trade-off between </em><em>CO</em><sub><em>2</em></sub><em> transferred to the permeate and hydrocarbon recovery for the three documented cases.</em></p>
+
+<figure class="original-figure">
+  <img src="research-paper-assets/figure-2.png" alt="Original figure from the manuscript">
+</figure>
+
+<p><em>Fig. 2. Calculated membrane trade-off between CO<sub>2</sub> transferred to the permeate and hydrocarbon recovery for the three documented cases.</em></p>
+
 <p><em><strong>MDEA performance</strong></em></p>
+
 <p>In the selected MDEA design case, the CO<sub>2</sub> concentration decreases from 15.0098 mol% in WG2 to 1.2873 mol% in SG1. The corresponding calculated CO<sub>2</sub> removal is 92.63%. The documented lean-MDEA circulation is approximately 847.5 USGPM and the design solution concentration is 50 wt%.</p>
-<div class="table-wrap"><table><tr><th>Indicator</th><th>Value</th><th>Class</th></tr><tr><td>WG2 flow</td><td>50.00 MMscfd</td><td>D</td></tr><tr><td>WG2 CO2</td><td>15.0098 mol%</td><td>D</td></tr><tr><td>SG1 flow</td><td>42.95 MMscfd</td><td>D</td></tr><tr><td>SG1 CO2</td><td>1.2873 mol%</td><td>D</td></tr><tr><td>MDEA CO2 removal</td><td>92.63%</td><td>C</td></tr><tr><td>Lean MDEA</td><td>~847.5 USGPM</td><td>D</td></tr><tr><td>MDEA concentration</td><td>50 wt%</td><td>D</td></tr><tr><td>Reboiler duty</td><td>52.85 MMBtu/h</td><td>D</td></tr><tr><td>Reconstructed final CO2</td><td>~1.13 mol%</td><td>R</td></tr></table></div>
+
+<div class="table-wrap">
+<table>
+<tr><th>Indicator</th><th>Value</th><th>Class</th></tr>
+<tr><td>WG2 flow</td><td>50.00 MMscfd</td><td>D</td></tr>
+<tr><td>WG2 CO2</td><td>15.0098 mol%</td><td>D</td></tr>
+<tr><td>SG1 flow</td><td>42.95 MMscfd</td><td>D</td></tr>
+<tr><td>SG1 CO2</td><td>1.2873 mol%</td><td>D</td></tr>
+<tr><td>MDEA CO2 removal</td><td>92.63%</td><td>C</td></tr>
+<tr><td>Lean MDEA</td><td>~847.5 USGPM</td><td>D</td></tr>
+<tr><td>MDEA concentration</td><td>50 wt%</td><td>D</td></tr>
+<tr><td>Reboiler duty</td><td>52.85 MMBtu/h</td><td>D</td></tr>
+<tr><td>Reconstructed final CO2</td><td>~1.13 mol%</td><td>R</td></tr>
+</table>
+</div>
+
 <p><em>Table III. Documented, calculated, and reconstructed MDEA/hybrid indicators.</em></p>
+
 <p><em><strong>Hybrid duty allocation</strong></em></p>
+
 <p>The corrected M-0 residue contains approximately 3.890 MMscfd CO<sub>2</sub>. Applying the documented 92.63% MDEA removal fraction gives approximately 3.603 MMscfd additional removal. The membrane contribution is approximately 17.95 MMscfd CO<sub>2</sub> on the normalized feed basis. The reconstructed combined removal is approximately 21.55 MMscfd, corresponding to approximately 95.8% of the 22.5 MMscfd CO<sub>2</sub> feed basis used for the normalized membrane case.</p>
-<div class="table-wrap"><table><tr><th>Stage</th><th>CO2 removal (MMscfd)</th><th>Share</th></tr><tr><td>Membrane</td><td>~17.95</td><td>~83.3%</td></tr><tr><td>MDEA</td><td>~3.60</td><td>~16.7%</td></tr><tr><td>Total reconstructed</td><td>~21.55</td><td>100%</td></tr></table></div>
-<p><em>Table IV. Screening-level reconstruction of </em><em>CO</em><sub><em>2</em></sub><em>-removal duty allocation.</em></p>
-<p></span><figure class="original-figure"><img src="research-paper-assets/figure-3.png" alt="Original figure from the manuscript"></figure><span></p>
-<p><em>Fig. 3. Share of the reconstructed </em><em>CO</em><sub><em>2</em></sub><em>-removal duty assigned to the membrane and MDEA stages.</em></p>
+
+<div class="table-wrap">
+<table>
+<tr><th>Stage</th><th>CO2 removal (MMscfd)</th><th>Share</th></tr>
+<tr><td>Membrane</td><td>~17.95</td><td>~83.3%</td></tr>
+<tr><td>MDEA</td><td>~3.60</td><td>~16.7%</td></tr>
+<tr><td>Total reconstructed</td><td>~21.55</td><td>100%</td></tr>
+</table>
+</div>
+
+<p><em>Table IV. Screening-level reconstruction of CO<sub>2</sub>-removal duty allocation.</em></p>
+
+<figure class="original-figure">
+  <img src="research-paper-assets/figure-3.png" alt="Original figure from the manuscript">
+</figure>
+
+<p><em>Fig. 3. Share of the reconstructed CO<sub>2</sub>-removal duty assigned to the membrane and MDEA stages.</em></p>
+
 <h1>Discussion</h1>
+
 <p><em><strong>Membrane as bulk-removal stage</strong></em></p>
+
 <p>The membrane cases demonstrate substantial bulk CO<sub>2</sub> removal while retaining the residue at high pressure. Approximately 79–81% of feed CO<sub>2</sub> is calculated to report to the permeate. This behavior follows the partial-pressure-driven separation mechanism described in the project membrane manual, where CO<sub>2</sub> preferentially permeates while methane and heavier hydrocarbons are concentrated in the non-permeate [8].</p>
+
 <p><em><strong>Hydrocarbon recovery as a limiting criterion</strong></em></p>
+
 <p>The membrane cannot be treated as an ideal CO<sub>2</sub> separator. M-2 gives the highest CO<sub>2</sub> transfer but the lowest methane and hydrocarbon recovery. This is consistent with the documented membrane product specifications, which impose a hydrocarbon-recovery constraint alongside the residue-CO<sub>2</sub> requirement [7]. Therefore, membrane duty should be selected using both acid-gas removal and hydrocarbon retention rather than maximum CO<sub>2</sub> permeation alone.</p>
+
 <p><em><strong>Role of MDEA polishing</strong></em></p>
+
 <p>The MDEA case removes approximately 92.63% of the CO<sub>2</sub> entering the selected WG2 stream. The reduction from 15.0098 to 1.2873 mol% demonstrates the different role of chemical absorption: the membrane performs bulk removal, while the MDEA section provides deeper downstream treatment. The project manual itself identifies the membrane as the upstream bulk-removal unit and the amine unit as the subsequent treatment stage [8,9].</p>
+
 <p><em><strong>Interpretation of the hybrid reconstruction</strong></em></p>
+
 <p>Approximately 83% of the reconstructed CO<sub>2</sub>-removal duty is assigned to the membrane and 17% to MDEA. This ratio is not an optimization result and should not be generalized to other gas plants. It quantifies one screening reconstruction using documented project cases. The ratio will change with feed composition, membrane selectivity, pressure, permeate pressure, allowable methane loss, residue specification, solvent loading, and final product requirements.</p>
+
 <p><em><strong>Energy-duty interpretation</strong></em></p>
+
 <p>The ENI Bhit DEA reboiler duty is 21.22 MMBtu/h at 180 MMscfd, corresponding to approximately 0.118 MMBtu/MMscf. The Goru-B MDEA design duty is 52.85 MMBtu/h at the selected 50 MMscfd case, or approximately 1.057 MMBtu/MMscf. These values cannot be used to declare one solvent more energy-efficient because the documented systems have different feed compositions, capacities, and specifications. More importantly, the available membrane documentation does not provide directly comparable total membrane energy consumption.</p>
+
 <p><em><strong>H2S limitation</strong></em></p>
+
 <p>The membrane HMB reports H<sub>2</sub>S at zero at the displayed reporting precision, while the MDEA design specifies an inlet H<sub>2</sub>S condition and an outlet requirement below 4 ppmv. These separate reporting bases cannot be combined into a defensible integrated H<sub>2</sub>S balance. The hybrid result in this paper is therefore explicitly a CO<sub>2</sub>-duty reconstruction and does not claim an integrated H<sub>2</sub>S removal efficiency.</p>
+
 <p><em><strong>Relation to previous studies</strong></em></p>
+
 <p>Previous studies have established the technical and economic basis for comparing amine and membrane sweetening [1], and have examined membrane-amine retrofits and hybrid configurations using process simulation and optimization [2,5]. The present work complements those studies by using project-specific HMB and operating documentation as the primary evidence base rather than constructing a new simulated plant. This difference is important because the objective is to quantify what can be reconstructed from an actual engineering design basis.</p>
+
 <p><em><strong>Limitations</strong></em></p>
+
 <p>The principal limitations are finite rounding of HMB compositions and flows, the use of separate design cases for the screening hybrid reconstruction, the lack of directly comparable membrane energy data, insufficient project-specific economic data, and the unresolved integrated H<sub>2</sub>S balance. Consequently, no claim of optimum duty allocation, total energy savings, CAPEX/OPEX superiority, or economic superiority is made. Economic evaluation was deliberately excluded from the scope of this study: no CAPEX, OPEX, membrane-replacement, or energy/gas-pricing data specific to this case were available to the authors, and estimating such figures from generic literature correlations would misrepresent them as case-specific findings.</p>
+
 <h1>Conclusions</h1>
+
 <p>A project-specific industrial design-basis analysis was used to quantify membrane, MDEA, and reconstructed hybrid gas-sweetening performance. The three membrane cases transferred approximately 79–81% of feed CO<sub>2</sub> to the permeate, while calculated methane recovery ranged from approximately 88.2 to 91.6%. The results demonstrate the central trade-off between bulk CO<sub>2</sub> removal and hydrocarbon retention.</p>
+
 <p>For the selected MDEA case, CO<sub>2</sub> decreased from 15.0098 mol% in WG2 to 1.2873 mol% in SG1, corresponding to 92.63% calculated CO<sub>2</sub> removal. The screening hybrid reconstruction assigned approximately 83% of the CO<sub>2</sub>-removal duty to the membrane and approximately 17% to MDEA, yielding an estimated final CO<sub>2</sub> concentration of approximately 1.13 mol%.</p>
+
 <p>The principal engineering implication is that membrane and MDEA technologies should be treated as complementary separation stages rather than mutually exclusive alternatives. The membrane can perform bulk acid-gas removal at high residue pressure, while MDEA can provide downstream polishing. The optimum allocation, however, requires integrated HMB or validated process modeling together with membrane energy, compression, solvent, methane-loss, and economic data.</p>
+
 <h1>Data Availability</h1>
+
 <p>The quantitative analysis in this study is derived from project-specific engineering and vendor documentation associated with the ENI Bhit and Goru-B gas-processing facilities, used with the permission of the supervising department. Because these documents contain project- and vendor-specific engineering information, complete source-document reproduction is not provided. The reported calculated indicators are derived from the documented stream data and equations described in the Materials and Methods section.</p>
+
 <h1>Acknowledgments</h1>
+
 <p>The authors thank Prof. Dr. Suhail Ahmed Soomro for his supervision and guidance throughout this work. The authors also acknowledge the operational and engineering insight gained through access to project documentation associated with the ENI Bhit and Goru-B gas-processing facilities during the course of the underlying undergraduate thesis.</p>
+
 <h1>Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process</h1>
-<p>During the preparation of this work, the authors used Claude (Anthropic) and ChatGPT (OpenAI) to assist with literature screening and citation verification, restructuring and formatting the manuscript, and drafting sections of text based on the authors&#x27; underlying analysis and project-specific source data. After using these tools, the authors reviewed and edited the content as necessary and take full responsibility for the content of the published article.</p>
+
+<p>During the preparation of this work, the authors used Claude (Anthropic) and ChatGPT (OpenAI) to assist with literature screening and citation verification, restructuring and formatting the manuscript, and drafting sections of text based on the authors' underlying analysis and project-specific source data. After using these tools, the authors reviewed and edited the content as necessary and take full responsibility for the content of the published article.</p>
+
 <h1>Declaration of Competing Interest</h1>
+
 <p>The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.</p>
+
 <h1>CRediT Authorship Contribution Statement</h1>
+
 <p>Ghulam Fareed Mahar: Conceptualization, Methodology, Writing – review &amp; editing. Saifullah Mallah: Formal analysis, Investigation, Data curation, Writing – original draft. Naimatullah Khaskeli: Investigation, Data curation. Suhail Ahmed Soomro: Supervision, Conceptualization, Resources, Writing – review &amp; editing.</p>
+
 <p><em>[Draft assignment — to be confirmed or adjusted by all four authors before submission.]</em></p>
+
 <h1>References</h1>
-<p>[1] L. Peters, A. Hussain, M. Follmann, T. Melin, and M.-B. Hägg, &quot;CO<sub>2</sub> removal from natural gas by employing amine absorption and membrane technology — A technical and economical analysis,&quot; Chemical Engineering Journal, vol. 172, pp. 952–960, 2011, doi: 10.1016/j.cej.2011.07.007.</p>
-<p>[2] M. W. Niu and G. P. Rangaiah, &quot;Retrofitting amine absorption process for natural gas sweetening via hybridization with membrane separation,&quot; International Journal of Greenhouse Gas Control, vol. 29, pp. 221–230, 2014, doi: 10.1016/j.ijggc.2014.08.019.</p>
+
+<p>[1] L. Peters, A. Hussain, M. Follmann, T. Melin, and M.-B. Hägg, "CO<sub>2</sub> removal from natural gas by employing amine absorption and membrane technology — A technical and economical analysis," Chemical Engineering Journal, vol. 172, pp. 952–960, 2011, doi: 10.1016/j.cej.2011.07.007.</p>
+
+<p>[2] M. W. Niu and G. P. Rangaiah, "Retrofitting amine absorption process for natural gas sweetening via hybridization with membrane separation," International Journal of Greenhouse Gas Control, vol. 29, pp. 221–230, 2014, doi: 10.1016/j.ijggc.2014.08.019.</p>
+
 <p>[3] Honeywell UOP, Separex Membrane System: General Operating Manual, project/vendor documentation.</p>
-<p>[4] B. D. Bhide, A. Voskericyan, and S. A. Stern, &quot;Hybrid processes for the removal of acid gases from natural gas,&quot; Journal of Membrane Science, vol. 140, pp. 27–49, 1998.</p>
-<p>[5] M. Rezakazemi, I. Heydari, and Z. Zhang, &quot;Hybrid systems: Combining membrane and absorption technologies leads to more efficient acid gases (CO<sub>2</sub> and H<sub>2</sub>S) removal from natural gas,&quot; Journal of CO<sub>2</sub> Utilization, vol. 18, pp. 362–369, 2017, doi: 10.1016/j.jcou.2017.02.006.</p>
+
+<p>[4] B. D. Bhide, A. Voskericyan, and S. A. Stern, "Hybrid processes for the removal of acid gases from natural gas," Journal of Membrane Science, vol. 140, pp. 27–49, 1998.</p>
+
+<p>[5] M. Rezakazemi, I. Heydari, and Z. Zhang, "Hybrid systems: Combining membrane and absorption technologies leads to more efficient acid gases (CO<sub>2</sub> and H<sub>2</sub>S) removal from natural gas," Journal of CO<sub>2</sub> Utilization, vol. 18, pp. 362–369, 2017, doi: 10.1016/j.jcou.2017.02.006.</p>
+
 <p>[6] Schlumberger, Single Stage Membrane for Processing Goru-B Gas in Mari Field Daharki: Operations and Maintenance Manual, PO No. 7100056406, project documentation, 2021.</p>
+
 <p>[7] Schlumberger, Process Flow Diagram and Heat &amp; Mass Balance, Train 1, Document No. P-AU024-01Z-PE-310-0001, project documentation, 2021.</p>
+
 <p>[8] Schlumberger, Goru-B Amine Sweetening Unit Installation, Operating and Maintenance Manual, Doc. No. J2004-8502-P-MAN-0001, project documentation.</p>
+
 <p>[9] ENI Bhit Field, DEA Gas Sweetening Operating and Design Documentation, project engineering documentation.</p>
+
 <p>[10] Goru-B membrane instrumentation/HMB documentation, non-permeate flow record, project documentation.</p>
-<div class="back"><a href="index.html">← Back to homepage</a><p class="note">This online version is intended to preserve the manuscript's text, tables, equations, and original figures.</p></div>
-</main></body></html>
+
+<div class="back">
+  <a href="index.html">← Back to homepage</a>
+  <p class="note">This online version is intended to preserve the manuscript's text, tables, equations, and original figures.</p>
+</div>
+
+</main>
+</body>
+</html>
